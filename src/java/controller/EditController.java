@@ -12,6 +12,7 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import model.EventDAO;
+import model.EventDTO;
 
 /**
  *
@@ -28,11 +29,21 @@ public class EditController extends HttpServlet {
      * @throws ServletException if a servlet-specific error occurs
      * @throws IOException if an I/O error occurs
      */
-    protected void processRequest(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+    protected void processRequest(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        String url = "updateEvent.jsp";
         try {
-            request.setAttribute("EVENT", new EventDAO().getEventByID(request.getParameter("id")));
-        } catch (Exception e) {}
-        request.getRequestDispatcher("updateEvent.jsp").forward(request, response);
+            String id = request.getParameter("id");
+            EventDAO dao = new EventDAO();
+            EventDTO event = dao.getEventByID(id);
+            
+            request.setAttribute("EVENT", event); // Gửi object event sang trang update để fill data
+            
+        } catch (Exception e) {
+            log("Error at EditController: " + e.toString());
+        } finally {
+            request.getRequestDispatcher(url).forward(request, response);
+        }
     }
 
     // <editor-fold defaultstate="collapsed" desc="HttpServlet methods. Click on the + sign on the left to edit the code.">

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project-private xmlns="http://www.netbeans.org/ns/project-private/1">
+    <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
+    <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
+        <group>
+            <file>file:/D:/PRJ301/EventManagement/src/java/controller/MainController.java</file>
+            <file>file:/D:/PRJ301/EventManagement/web/login.jsp</file>
+            <file>file:/D:/PRJ301/EventManagement/web/WEB-INF/web.xml</file>
+            <file>file:/D:/PRJ301/EventManagement/src/java/controller/EditController.java</file>
+            <file>file:/D:/PRJ301/EventManagement/src/java/controller/LogoutController.java</file>
+            <file>file:/D:/PRJ301/EventManagement/src/java/controller/LoginController.java</file>
+            <file>file:/D:/PRJ301/EventManagement/src/java/controller/RegisterController.java</file>
+            <file>file:/D:/PRJ301/EventManagement/src/java/model/EventDTO.java</file>
+            <file>file:/D:/PRJ301/EventManagement/src/java/model/UserDAO.java</file>
+            <file>file:/D:/PRJ301/EventManagement/src/java/utils/DBUtils.java</file>
+            <file>file:/D:/PRJ301/EventManagement/src/java/controller/UpdateController.java</file>
+            <file>file:/D:/PRJ301/EventManagement/web/index.html</file>
+            <file>file:/D:/PRJ301/EventManagement/src/java/model/EventDAO.java</file>
+            <file>file:/D:/PRJ301/EventManagement/web/updateEvent.jsp</file>
+            <file>file:/D:/PRJ301/EventManagement/src/java/model/UserError.java</file>
+            <file>file:/D:/PRJ301/EventManagement/web/eventList.jsp</file>
+            <file>file:/D:/PRJ301/EventManagement/src/java/model/UserDTO.java</file>
+            <file>file:/D:/PRJ301/EventManagement/web/META-INF/context.xml</file>
+            <file>file:/D:/PRJ301/EventManagement/src/java/controller/DeleteController.java</file>
+            <file>file:/D:/PRJ301/EventManagement/web/register.jsp</file>
+            <file>file:/D:/PRJ301/EventManagement/src/java/controller/SearchController.java</file>
+        </group>
+    </open-files>
+</project-private>

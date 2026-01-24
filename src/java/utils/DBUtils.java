@@ -14,7 +14,7 @@ import java.sql.SQLException;
  * @author Lenovo
  */
 public class DBUtils {
-    private static final String DB_NAME = "CourseManagement"; 
+    private static final String DB_NAME = "EventManagement"; 
     private static final String DB_USER_NAME = "sa";
     private static final String DB_PASSWORD = "12345"; 
 

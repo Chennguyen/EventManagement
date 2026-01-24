@@ -28,11 +28,29 @@ public class DeleteController extends HttpServlet {
      * @throws ServletException if a servlet-specific error occurs
      * @throws IOException if an I/O error occurs
      */
-    protected void processRequest(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+    protected void processRequest(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        String url = "SearchController"; // Mặc định quay về search
         try {
-            new EventDAO().deleteEvent(request.getParameter("id"));
-        } catch (Exception e) { log("Error Delete: " + e.toString()); }
-        request.getRequestDispatcher("SearchController").forward(request, response);
+            String id = request.getParameter("id");
+            EventDAO dao = new EventDAO();
+            boolean check = dao.deleteEvent(id);
+
+            if (!check) {
+                request.setAttribute("ERROR", "Delete failed!");
+            }
+        } catch (Exception e) {
+            log("Error at DeleteController: " + e.toString());
+        } finally {
+            // Forward về SearchController để load lại list sau khi xóa
+            // Kèm theo param search để giữ ngữ cảnh người dùng đang xem
+            String search = request.getParameter("search");
+            if (search == null) {
+                search = "";
+            }
+
+            request.getRequestDispatcher("SearchController?search=" + search).forward(request, response);
+        }
     }
 
     // <editor-fold defaultstate="collapsed" desc="HttpServlet methods. Click on the + sign on the left to edit the code.">
