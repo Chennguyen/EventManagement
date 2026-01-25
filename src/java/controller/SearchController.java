@@ -34,17 +34,31 @@ public class SearchController extends HttpServlet {
             throws ServletException, IOException {
         String url = "eventList.jsp";
         try {
-            String search = request.getParameter("search");
-            // Nếu search null (mới vào trang) thì gán rỗng để tránh lỗi
-            if (search == null) {
-                search = "";
-            }
+            // 1. Nhận tất cả tham số tìm kiếm
+            String search = request.getParameter("search");    // Keyword tên
+            String location = request.getParameter("location"); // Địa điểm
+            String minPrice = request.getParameter("minPrice"); // Giá min
+            String maxPrice = request.getParameter("maxPrice"); // Giá max
+
+            // Xử lý null để tránh lỗi logic
+            if (search == null) search = "";
+            if (location == null) location = "";
+            if (minPrice == null) minPrice = "";
+            if (maxPrice == null) maxPrice = "";
 
             EventDAO dao = new EventDAO();
-            List<EventDTO> list = dao.getListEvent(search);
+            
+            // 2. Gọi hàm Search Đa Tiêu Chí mới viết bên DAO
+            List<EventDTO> list = dao.searchEvents(search, location, minPrice, maxPrice);
 
+            // 3. Đẩy kết quả ra trang JSP
             request.setAttribute("LIST_EVENT", list);
-            request.setAttribute("SEARCH_VALUE", search); // Giữ lại giá trị search (Retain value)
+            
+            // 4. Retain Value (Giữ lại giá trị user đã nhập trên form)
+            request.setAttribute("LAST_SEARCH", search);
+            request.setAttribute("LAST_LOC", location);
+            request.setAttribute("LAST_MIN", minPrice);
+            request.setAttribute("LAST_MAX", maxPrice);
             
         } catch (Exception e) {
             log("Error at SearchController: " + e.toString());

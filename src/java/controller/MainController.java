@@ -30,25 +30,56 @@ public class MainController extends HttpServlet {
     private static final String LOGIN = "LoginController";
     private static final String REGISTER = "RegisterController";
     private static final String LOGOUT = "LogoutController";
+    
+    // Module Event & Search
     private static final String SEARCH = "SearchController";
     private static final String DELETE = "DeleteController";
-    private static final String EDIT = "EditController";   // Load data lên form
-    private static final String UPDATE = "UpdateController"; // Lưu data xuống DB
+    private static final String EDIT = "EditController";
+    private static final String UPDATE = "UpdateController";
+    
+    // Module Booking & History
+    private static final String BOOKING = "BookingController";
+    private static final String VIEW_HISTORY = "HistoryController";
+    
+    // [MỚI] Module Thống kê & Wishlist
+    private static final String STATISTICS = "StatsController";
+    private static final String WISHLIST = "WishlistController";
 
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         String url = "login.jsp";
         String action = request.getParameter("action");
         try {
-            if (action == null) url = "login.jsp";
-            else if ("Login".equals(action)) url = LOGIN;
-            else if ("Register".equals(action)) url = REGISTER;
-            else if ("Logout".equals(action)) url = LOGOUT;
-            else if ("Search".equals(action)) url = SEARCH;
-            else if ("Delete".equals(action)) url = DELETE;
-            else if ("Edit".equals(action)) url = EDIT;
-            else if ("Update".equals(action)) url = UPDATE;
-        } catch (Exception e) { log("Error MainController: " + e.toString()); }
+            if (action == null) {
+                url = "login.jsp";
+            } else if ("Login".equals(action)) {
+                url = LOGIN;
+            } else if ("Register".equals(action)) {
+                url = REGISTER;
+            } else if ("Logout".equals(action)) {
+                url = LOGOUT;
+            } else if ("Search".equals(action)) {
+                url = SEARCH;
+            } else if ("Delete".equals(action)) {
+                url = DELETE;
+            } else if ("Edit".equals(action)) {
+                url = EDIT;
+            } else if ("Update".equals(action)) {
+                url = UPDATE;
+            } else if ("Booking".equals(action)) {
+                url = BOOKING;
+            } else if ("History".equals(action)) {
+                url = VIEW_HISTORY;
+            } 
+            // [MỚI] Mapping thêm các action này
+            else if ("Statistics".equals(action)) {
+                url = STATISTICS;
+            } else if ("Wishlist".equals(action)) {
+                url = WISHLIST;
+            }
+        } catch (Exception e) {
+            log("Error MainController: " + e.toString());
+        }
         request.getRequestDispatcher(url).forward(request, response);
     }
 
